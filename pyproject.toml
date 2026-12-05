@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "imrnns"
-version = "0.2.3"
+version = "0.3.0"
 description = "Interpretable dense-retrieval adapters via embedding modulation"
 readme = "README.md"
 requires-python = ">=3.10"
@@ -56,6 +56,7 @@ Documentation = "https://github.com/YashSaxena21/IMRNNs#readme"
 Repository = "https://github.com/YashSaxena21/IMRNNs"
 Paper = "https://aclanthology.org/2026.findings-eacl.333/"
 "Model checkpoints" = "https://huggingface.co/yashsaxena21/IMRNNs"
+Contributing = "https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md"
 
 [project.scripts]
 imrnns = "imrnns.cli:main"

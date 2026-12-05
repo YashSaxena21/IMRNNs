@@ -5,7 +5,7 @@ from typing import Any, Mapping
 
 import torch
 
-from .encoders import encoder_storage_key
+from .encoders import EncoderSpec, encoder_storage_key, resolve_encoder_spec
 from .model import HIDDEN_DIM, IMRNN, ModelConfig
 
 CHECKPOINT_FORMAT = "imrnns-final-v1"
@@ -13,6 +13,45 @@ CHECKPOINT_FORMAT = "imrnns-final-v1"
 
 class CheckpointCompatibilityError(ValueError):
     """Raised when checkpoint tensors do not match the final architecture."""
+
+
+def checkpoint_encoder_spec(
+    metadata: Mapping[str, Any],
+    input_dim: int,
+    *,
+    encoder: str | None = None,
+    encoder_model_name: str | None = None,
+    embedding_dim: int | None = None,
+    query_prefix: str = "",
+    passage_prefix: str = "",
+    encoder_revision: str | None = None,
+) -> EncoderSpec | None:
+    """Resolve a checkpoint's encoder without downloading or executing encoder code."""
+    if embedding_dim is not None and embedding_dim != input_dim:
+        raise CheckpointCompatibilityError(
+            f"Checkpoint input_dim is {input_dim}, but embedding_dim={embedding_dim} was supplied."
+        )
+    stored_name = encoder_model_name or (metadata.get("encoder_model_name") if encoder is None else None)
+    alias = encoder or metadata.get("encoder") or metadata.get("normalized_encoder")
+    if stored_name:
+        spec = resolve_encoder_spec(
+            encoder=alias,
+            encoder_model_name=str(stored_name),
+            embedding_dim=input_dim,
+            query_prefix=query_prefix or metadata.get("query_prefix", ""),
+            passage_prefix=passage_prefix or metadata.get("passage_prefix", ""),
+            encoder_revision=encoder_revision or metadata.get("encoder_revision"),
+        )
+    elif alias:
+        spec = resolve_encoder_spec(encoder=str(alias))
+    else:
+        return None
+    if spec.embedding_dim != input_dim:
+        raise CheckpointCompatibilityError(
+            f"Encoder '{spec.model_name}' produces {spec.embedding_dim}-dimensional embeddings, "
+            f"but the checkpoint expects {input_dim}."
+        )
+    return spec
 
 
 def default_checkpoint_name(encoder: str, dataset: str) -> str:

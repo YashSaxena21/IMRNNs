@@ -188,6 +188,36 @@ ranked_documents = embedding_adapter.rank_embeddings(
 NumPy arrays, PyTorch tensors, and numeric Python sequences are accepted. The
 embedding dimension and base encoder must match the adapter checkpoint.
 
+## Share your trained model
+
+Contribute your own compatible adapter with `imrnns>=0.3.0`:
+
+```bash
+python -m pip install --upgrade imrnns
+imrnns upload ./checkpoints/imrnns-minilm-scifact.pt
+```
+
+The command reads your checkpoint metadata, prepares a model card, credits your
+Hugging Face account, and opens a pull request here. On first use in an interactive
+terminal, it prompts for a personal write token if you are not already signed in.
+It returns a submission link and a complete loading example. Maintainers review
+the submission before it appears in the
+[community directory](https://huggingface.co/yashsaxena21/IMRNNs/tree/main/community).
+Use the printed revision to load it while review is pending.
+
+You can also train and submit in one workflow:
+
+```bash
+python -m pip install --upgrade "imrnns[train,eval]"
+imrnns run --encoder minilm --dataset scifact --output-dir ./checkpoints --upload
+```
+
+Use `--dataset-path ./my_dataset` for your own BEIR-format dataset. Preview an
+upload with `imrnns upload <checkpoint> --dry-run`. The saved model license is
+preserved; otherwise CC BY 4.0 is the default. Specify `--license` when other terms
+apply. For login, licensing, Python uploads, and contribution details, see the
+[contribution guide](https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md).
+
 ## Model details
 
 | Field | Value |

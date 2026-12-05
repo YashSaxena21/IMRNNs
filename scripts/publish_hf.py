@@ -31,6 +31,8 @@ def main() -> int:
         (repo_root / "LICENSE", "LICENSE"),
         (repo_root / "ATTRIBUTION.md", "ATTRIBUTION.md"),
         (repo_root / "CITATION.cff", "CITATION.cff"),
+        (repo_root / "CONTRIBUTING.md", "CONTRIBUTING.md"),
+        (repo_root / "huggingface" / "community" / "README.md", "community/README.md"),
         (repo_root / "requirements.txt", "requirements.txt"),
         (repo_root / "pyproject.toml", "pyproject.toml"),
         (repo_root / "TRAINING_STUDY.md", "TRAINING_STUDY.md"),
@@ -46,17 +48,18 @@ def main() -> int:
         uploads.extend(
             (local_path, f"{remote_root}/{local_path.relative_to(folder_path).as_posix()}")
             for local_path in sorted(folder_path.rglob("*"))
-            if local_path.is_file()
+            if local_path.is_file() and "__pycache__" not in local_path.parts and local_path.suffix != ".pyc"
         )
 
     desired_checkpoints = {
         remote_path for _, remote_path in uploads if remote_path.startswith("checkpoints/")
     }
-    remote_files = set(api.list_repo_files(repo_id=args.repo_id, repo_type="model"))
+    parent_commit = api.model_info(repo_id=args.repo_id).sha
+    remote_files = set(api.list_repo_files(repo_id=args.repo_id, repo_type="model", revision=parent_commit))
     obsolete_checkpoints = sorted(
         remote_path
         for remote_path in remote_files
-        if remote_path.startswith("checkpoints/") and remote_path not in desired_checkpoints
+        if remote_path.startswith("checkpoints/validated/") and remote_path not in desired_checkpoints
     )
 
     operations = [
@@ -68,7 +71,6 @@ def main() -> int:
         for local_path, remote_path in uploads
     )
 
-    parent_commit = api.model_info(repo_id=args.repo_id).sha
     api.create_commit(
         repo_id=args.repo_id,
         repo_type="model",

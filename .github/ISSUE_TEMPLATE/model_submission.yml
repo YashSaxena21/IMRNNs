@@ -1,0 +1,36 @@
+name: Community model submission
+description: Share an IMRNNs model already hosted elsewhere. The simplest submission is imrnns upload <checkpoint>.
+title: "[Model] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        For a local checkpoint, use `imrnns upload <checkpoint>` to create a Hugging Face submission automatically. This form is an alternative for existing hosted models.
+  - type: input
+    id: model_url
+    attributes:
+      label: Model link
+      description: Link to the Hugging Face repository or immutable checkpoint revision.
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Base encoder, dataset, and intended use
+      description: Include encoder revision, dataset splits, and relevant limitations.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: Reproduction information
+      description: Training command, package version, configuration, and any held-out evaluation results.
+    validations:
+      required: true
+  - type: textarea
+    id: attribution
+    attributes:
+      label: License and attribution
+      description: Contributor names, model license, and any base encoder or dataset restrictions.
+    validations:
+      required: true

@@ -1,5 +1,18 @@
 # Changelog
 
+## 0.3.0 — 2026-12-04
+
+- Added `imrnns upload` and the Python `upload_checkpoint()` API to submit a
+  checkpoint, generated model card, and metadata in one Hugging Face pull request.
+- Added optional `--upload` to `imrnns run` and `imrnns train`, with recovery
+  instructions that preserve completed training if uploading fails.
+- Added local upload previews, contributor attribution, license selection,
+  checkpoint checks, and reuse of existing open or merged submissions.
+- Added filename-based loading and downloading for community checkpoints,
+  including private repositories, pinned revisions, and offline use.
+- Protected community files from release publishing and added contribution
+  instructions across GitHub, the package documentation, and Hugging Face.
+
 ## 0.2.3 — 2026-08-17
 
 - Rebuilt the GitHub and PyPI documentation as an end-to-end guide for new and

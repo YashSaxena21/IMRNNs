@@ -8,8 +8,8 @@ import numpy as np
 import torch
 import torch.nn.functional as F
 
-from .checkpoints import CheckpointCompatibilityError, load_model
-from .encoders import EncoderSpec, resolve_encoder_spec
+from .checkpoints import checkpoint_encoder_spec, load_model
+from .encoders import EncoderSpec
 from .explain import RetrievalExplanation, TokenAttribution
 from .hub import DEFAULT_REPO_ID, load_pretrained
 from .model import IMRNN
@@ -64,17 +64,18 @@ class IMRNNAdapter:
         self._projector_pinv: torch.Tensor | None = None
 
     @staticmethod
-    def _load_text_encoder(encoder_spec: EncoderSpec, device: str) -> Any:
+    def _load_text_encoder(encoder_spec: EncoderSpec, device: str, token: str | None = None) -> Any:
         from sentence_transformers import SentenceTransformer
 
-        return SentenceTransformer(encoder_spec.model_name, device=device, revision=encoder_spec.revision)
+        return SentenceTransformer(encoder_spec.model_name, device=device, revision=encoder_spec.revision, token=token)
 
     @classmethod
     def from_pretrained(
         cls,
         *,
         encoder: str | None = None,
-        dataset: str,
+        dataset: str | None = None,
+        filename: str | None = None,
         repo_id: str = DEFAULT_REPO_ID,
         device: str = "cpu",
         encoder_model_name: str | None = None,
@@ -86,10 +87,12 @@ class IMRNNAdapter:
         cache_dir: str | Path | None = None,
         local_files_only: bool = False,
         load_encoder: bool = True,
+        token: str | None = None,
     ) -> "IMRNNAdapter":
         model, metadata, encoder_spec = load_pretrained(
             encoder=encoder,
             dataset=dataset,
+            filename=filename,
             repo_id=repo_id,
             device=device,
             encoder_model_name=encoder_model_name,
@@ -100,8 +103,9 @@ class IMRNNAdapter:
             revision=revision,
             cache_dir=Path(cache_dir) if cache_dir else None,
             local_files_only=local_files_only,
+            token=token,
         )
-        encoder_model = cls._load_text_encoder(encoder_spec, device) if load_encoder else None
+        encoder_model = cls._load_text_encoder(encoder_spec, device, token=token) if load_encoder else None
         return cls(
             model=model,
             encoder=encoder_model,
@@ -123,33 +127,19 @@ class IMRNNAdapter:
         encoder_revision: str | None = None,
         device: str = "cpu",
         load_encoder: bool = True,
+        token: str | None = None,
     ) -> "IMRNNAdapter":
         model, metadata, missing, unexpected = load_model(checkpoint_path, device=device)
-        inferred_dim = model.config.input_dim
-        encoder_name = encoder or metadata.get("encoder") or metadata.get("normalized_encoder")
-        stored_model_name = encoder_model_name or metadata.get("encoder_model_name")
-        encoder_spec: EncoderSpec | None = None
-        if stored_model_name is not None:
-            encoder_spec = resolve_encoder_spec(
-                encoder=encoder_name,
-                encoder_model_name=stored_model_name,
-                embedding_dim=embedding_dim or inferred_dim,
-                query_prefix=query_prefix or metadata.get("query_prefix", ""),
-                passage_prefix=passage_prefix or metadata.get("passage_prefix", ""),
-                encoder_revision=encoder_revision or metadata.get("encoder_revision"),
-            )
-        elif encoder_name is not None:
-            encoder_spec = resolve_encoder_spec(encoder=str(encoder_name))
-        elif embedding_dim is not None and embedding_dim != inferred_dim:
-            raise CheckpointCompatibilityError(
-                f"Checkpoint input_dim is {inferred_dim}, but embedding_dim={embedding_dim} was supplied."
-            )
-
-        if encoder_spec is not None and encoder_spec.embedding_dim != inferred_dim:
-            raise CheckpointCompatibilityError(
-                f"Encoder '{encoder_spec.model_name}' produces {encoder_spec.embedding_dim}-dimensional embeddings, "
-                f"but the checkpoint expects {inferred_dim}."
-            )
+        encoder_spec = checkpoint_encoder_spec(
+            metadata,
+            model.config.input_dim,
+            encoder=encoder,
+            encoder_model_name=encoder_model_name,
+            embedding_dim=embedding_dim,
+            query_prefix=query_prefix,
+            passage_prefix=passage_prefix,
+            encoder_revision=encoder_revision,
+        )
         if load_encoder and encoder_spec is None:
             raise ValueError(
                 "The checkpoint does not identify its base encoder. Supply encoder='minilm'/'e5', or provide "
@@ -162,7 +152,7 @@ class IMRNNAdapter:
             "missing_keys": missing,
             "unexpected_keys": unexpected,
         }
-        encoder_model = cls._load_text_encoder(encoder_spec, device) if load_encoder and encoder_spec else None
+        encoder_model = cls._load_text_encoder(encoder_spec, device, token=token) if load_encoder and encoder_spec else None
         return cls(
             model=model,
             encoder=encoder_model,
