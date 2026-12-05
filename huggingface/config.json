@@ -10,6 +10,12 @@
   "available_checkpoints": [
     "checkpoints/validated/minilm/imrnns-minilm-scifact.pt"
   ],
+  "community": {
+    "directory": "community",
+    "submission_command": "imrnns upload <checkpoint>",
+    "requires_review": true,
+    "minimum_package_version": "0.3.0"
+  },
   "training_recipe": {
     "objective": "improvement-margin",
     "improvement_margin": 0.05,

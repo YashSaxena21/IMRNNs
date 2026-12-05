@@ -1,6 +1,6 @@
 """IMRNNs package."""
 
-__version__ = "0.2.3"
+__version__ = "0.3.0"
 
 from .adapter import IMRNNAdapter, RetrievalResult
 from .api import cache_embeddings, evaluate, run, train
@@ -9,6 +9,7 @@ from .encoders import EncoderSpec
 from .explain import RetrievalExplanation, TokenAttribution
 from .hub import DEFAULT_REPO_ID, download_checkpoint, get_download_count, load_pretrained
 from .model import IMRNN, ModelConfig
+from .sharing import upload_checkpoint
 
 __all__ = [
     "DEFAULT_REPO_ID",
@@ -28,5 +29,6 @@ __all__ = [
     "load_beir_directory",
     "run",
     "train",
+    "upload_checkpoint",
     "__version__",
 ]

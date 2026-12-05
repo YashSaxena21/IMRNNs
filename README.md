@@ -62,6 +62,7 @@ cross-encoder stage.
 | Use vectors from an existing retrieval system | [Rank existing embeddings](#rank-existing-embeddings) |
 | Download or load a checkpoint explicitly | [Checkpoint loading](#checkpoint-loading) |
 | Train and evaluate an adapter | [Training and evaluation](#training-and-evaluation) |
+| Share my trained model | [Contributing models](#contributing-models) |
 | Use my own BEIR-format data | [Custom datasets](#custom-datasets) |
 | Look up a command or Python API | [Reference](#reference) |
 
@@ -392,6 +393,68 @@ every adapted metric is strictly greater than its corresponding base metric.
 Use `imrnns train --help` or `imrnns run --help` to inspect and override the
 available hyperparameters.
 
+## Contributing models
+
+Share a trained IMRNNs checkpoint with one command (requires `imrnns>=0.3.0`):
+
+```bash
+python -m pip install --upgrade imrnns
+imrnns upload ./checkpoints/imrnns-minilm-scifact.pt
+```
+
+The command checks the checkpoint, reads its training metadata, generates a model
+card with your attribution, and opens a pull request in the official Hugging Face
+repository. It prints your submission link and a ready-to-copy loading example.
+First-time contributors need a Hugging Face account and a personal write token;
+the command prompts for login in an interactive terminal and reuses it later.
+No GitHub clone, fork, or separate model repository is needed.
+
+Train, evaluate, and submit together:
+
+```bash
+imrnns run --encoder minilm --dataset scifact --output-dir ./checkpoints --upload
+```
+
+`imrnns train --upload` also works with a prepared cache. If uploading fails, the
+trained checkpoint stays saved: retry `imrnns upload <checkpoint>` without
+retraining. Retries reuse an existing open submission or identify an accepted one.
+
+Preview locally with `imrnns upload <checkpoint> --dry-run`. Use `--name` for a
+custom name and `--json` for machine-readable output. The saved model license is preserved; otherwise the default is
+CC BY 4.0. Use `--license <hub-license-id>` when other terms apply. See the
+[contribution guide](https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md)
+for licensing, authentication, automated jobs, Python uploads, and review details.
+
+After review, accepted models appear in the
+[community model directory](https://huggingface.co/yashsaxena21/IMRNNs/tree/main/community).
+The printed loading example also works before acceptance by specifying the
+uploaded revision. Its structure is:
+
+```python
+from imrnns import IMRNNAdapter
+
+adapter = IMRNNAdapter.from_pretrained(
+    repo_id="yashsaxena21/IMRNNs",
+    filename="community/CONTRIBUTOR/MODEL/HASH/model.pt",
+    revision="COMMIT_FROM_UPLOAD_OUTPUT",
+)
+```
+
+Replace the placeholders with the values returned by your upload. The checkpoint
+provides its base encoder configuration automatically. Pass `load_encoder=False`
+for existing embeddings, `token=` for private repositories, or
+`local_files_only=True` after downloading once for offline use.
+
+For Python submissions, call `upload_checkpoint(checkpoint_path)` from `imrnns`
+using a saved login or `HF_TOKEN`; the returned dictionary contains `pr_url`,
+`revision`, `filename`, and `load_example`. Python callers do not receive login
+prompts unless they pass `interactive=True`.
+
+GitHub accepts code, documentation, and hosted-model links through the
+[contribution guide](https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md).
+PyPI distributes the library; the same upload command handles model sharing for
+users who installed it from PyPI.
+
 ## Custom datasets
 
 IMRNNs accepts a local dataset in the standard BEIR layout:
@@ -488,12 +551,13 @@ contains dataset splits, configuration, additional datasets, and metric deltas.
 | Command | Purpose |
 | --- | --- |
 | `imrnns info` | Show the package version, release checkpoint, recipe, and supported encoders |
-| `imrnns download` | Download the released MiniLM–SciFact checkpoint |
+| `imrnns download` | Download a release checkpoint or a community checkpoint with `--filename` |
+| `imrnns upload <checkpoint>` | Submit weights, a generated model card, and metadata for community review |
 | `imrnns list-assets` | List cached embeddings and local or repository checkpoints |
 | `imrnns cache` | Download/load data, encode it, and mine dense hard negatives |
-| `imrnns train` | Train an adapter from a compatible cache |
+| `imrnns train` | Train an adapter from a compatible cache; optionally submit it with `--upload` |
 | `imrnns evaluate` | Compare a checkpoint with its frozen base retriever |
-| `imrnns run` | Execute cache, train, and evaluate stages end to end |
+| `imrnns run` | Execute cache, train, and evaluate stages; optionally submit with `--upload` |
 
 Run `imrnns <command> --help` for every available option.
 
@@ -501,13 +565,14 @@ Run `imrnns <command> --help` for every available option.
 
 | API | Purpose |
 | --- | --- |
-| `IMRNNAdapter.from_pretrained()` | Load a released adapter from Hugging Face |
+| `IMRNNAdapter.from_pretrained()` | Load a release or community adapter from Hugging Face |
 | `IMRNNAdapter.from_checkpoint()` | Load a local adapter checkpoint |
 | `IMRNNAdapter.rank()` | Encode and rank text documents |
 | `IMRNNAdapter.rank_embeddings()` | Rank existing document vectors |
 | `IMRNNAdapter.explain()` | Inspect score changes, modulation vectors, and vocabulary concepts |
 | `RetrievalExplanation.to_html()` | Render a dependency-free HTML explanation fragment |
 | `download_checkpoint()` | Download a release checkpoint without constructing an adapter |
+| `upload_checkpoint()` | Submit a checkpoint and generated model card in one Hugging Face pull request |
 | `get_download_count()` | Read the public Hugging Face download count |
 | `IMRNNDataset.from_beir_directory()` | Load and validate a local BEIR split |
 | `cache_embeddings()` | Build a training cache programmatically |
@@ -530,6 +595,9 @@ integration.
 | A pair has a negative `score_delta` | Compare the full adapted ordering; a pairwise score change is not a ranking metric |
 | Explanation tokens look fragmented | They are encoder-vocabulary directions and can include WordPiece fragments |
 | Cache incompatibility error | Rebuild the cache with the same dataset, encoder revision, seed, and negative count |
+| Upload needs authentication | Use the interactive login prompt, `hf auth login`, or `HF_TOKEN` in automated jobs |
+| Upload fails after training | Retry `imrnns upload <saved-checkpoint>`; the completed training is preserved |
+| Community model is not on the main branch yet | Use the complete loading example and revision printed by the upload command |
 
 ## Development
 
@@ -546,6 +614,8 @@ twine check dist/*
 Bug reports, feature proposals, and focused pull requests are welcome through
 [GitHub Issues](https://github.com/YashSaxena21/IMRNNs/issues) and
 [GitHub Pull Requests](https://github.com/YashSaxena21/IMRNNs/pulls).
+See [CONTRIBUTING.md](https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md)
+for model submissions and contribution requirements.
 
 ## Citation
 

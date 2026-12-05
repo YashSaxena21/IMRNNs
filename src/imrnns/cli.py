@@ -2,13 +2,17 @@ from __future__ import annotations
 
 import argparse
 import json
+import shlex
 import sys
 from pathlib import Path
+
+from huggingface_hub.errors import HfHubHTTPError
 
 from . import __version__
 from .api import cache_embeddings, evaluate, run, train
 from .assets import default_assets_root, discover_cached_embeddings, discover_checkpoints, discover_repo_checkpoints
 from .hub import DEFAULT_REPO_ID, download_checkpoint
+from .sharing import upload_checkpoint
 
 
 def _add_dataset_args(parser: argparse.ArgumentParser) -> None:
@@ -107,6 +111,7 @@ def _command_download(args: argparse.Namespace) -> int:
     downloaded = download_checkpoint(
         encoder=args.encoder,
         dataset=args.dataset,
+        filename=args.filename,
         repo_id=args.repo_id,
         revision=args.revision,
         cache_dir=args.hub_cache_dir,
@@ -172,14 +177,74 @@ def _print_result(payload: dict) -> int:
     return 0
 
 
+def _command_upload(args: argparse.Namespace) -> int:
+    result = upload_checkpoint(
+        args.checkpoint,
+        repo_id=args.repo_id,
+        name=args.name,
+        license=args.license,
+        interactive=sys.stdin.isatty() and not args.no_input,
+        dry_run=args.dry_run,
+    )
+    return _print_result(result) if args.json else _print_upload(result)
+
+
+def _print_upload(result: dict, *, file=None) -> int:
+    stream = file or sys.stdout
+    if result["status"] == "dry_run":
+        print("Upload preview: no files uploaded and no login required.", file=stream)
+        print(f"Repository: {result['repo_id']}\nLicense: {result['license']}", file=stream)
+        print("Planned files:", file=stream)
+        for filename in result["files"]:
+            print(f"  {filename}", file=stream)
+        print("Shared metadata:", file=stream)
+        print(json.dumps(result["metadata"], indent=2), file=stream)
+    else:
+        if result["status"] == "already_available":
+            print("This model is already available in the repository.", file=stream)
+        else:
+            print(f"Submission awaiting maintainer review: {result['pr_url']}", file=stream)
+        print(f"License: {result['license']}", file=stream)
+        print("\nLoad this exact checkpoint:\n", file=stream)
+        print(result["load_example"], file=stream)
+    return 0
+
+
+def _finish_training(args: argparse.Namespace, result: dict) -> int:
+    if args.upload:
+        try:
+            result["upload"] = upload_checkpoint(
+                result["checkpoint"],
+                repo_id=args.upload_repo_id,
+                name=args.upload_name,
+                license=args.upload_license,
+                interactive=sys.stdin.isatty() and not args.no_input,
+            )
+            _print_upload(result["upload"], file=sys.stderr)
+        except (OSError, RuntimeError, ValueError) as exc:
+            _print_result(result)
+            retry = ["imrnns", "upload", str(result["checkpoint"])]
+            if args.upload_repo_id != DEFAULT_REPO_ID:
+                retry.extend(["--repo-id", args.upload_repo_id])
+            if args.upload_name:
+                retry.extend(["--name", args.upload_name])
+            if args.upload_license:
+                retry.extend(["--license", args.upload_license])
+            raise RuntimeError(
+                f"Training completed and checkpoint was saved at {result['checkpoint']}. "
+                f"Upload failed: {exc} Retry with `{shlex.join(retry)}`; no retraining is needed."
+            ) from None
+    return _print_result(result)
+
+
 def _command_train(args: argparse.Namespace) -> int:
-    return _print_result(train(**_training_kwargs(args)))
+    return _finish_training(args, train(**_training_kwargs(args)))
 
 
 def _command_run(args: argparse.Namespace) -> int:
     kwargs = _training_kwargs(args)
     kwargs["negative_pool"] = args.negative_pool
-    return _print_result(run(**kwargs))
+    return _finish_training(args, run(**kwargs))
 
 
 def _command_evaluate(args: argparse.Namespace) -> int:
@@ -221,6 +286,11 @@ def _configure_training_parser(parser: argparse.ArgumentParser) -> None:
     parser.add_argument("--k", type=int, default=10)
     parser.add_argument("--improvement-margin", type=float, default=0.05)
     parser.add_argument("--patience", type=int, default=7)
+    parser.add_argument("--upload", action="store_true", help="Submit the saved checkpoint to Hugging Face for review.")
+    parser.add_argument("--upload-repo-id", default=DEFAULT_REPO_ID)
+    parser.add_argument("--upload-name", help="Optional community model name (inferred from checkpoint metadata).")
+    parser.add_argument("--upload-license", help="Hub license identifier (saved license or cc-by-4.0 by default).")
+    parser.add_argument("--no-input", action="store_true", help="Never prompt for login; use a saved login or HF_TOKEN.")
 
 
 def build_parser() -> argparse.ArgumentParser:
@@ -238,9 +308,20 @@ def build_parser() -> argparse.ArgumentParser:
     assets.add_argument("--assets-root", type=Path, default=default_assets_root())
     assets.set_defaults(func=_command_list_assets)
 
-    download = subparsers.add_parser("download", help="Download the validated adapter checkpoint.")
-    download.add_argument("--encoder", required=True, choices=["minilm"])
-    download.add_argument("--dataset", required=True, choices=["scifact"])
+    upload = subparsers.add_parser("upload", help="Submit a checkpoint and generated model card for community review.")
+    upload.add_argument("checkpoint", type=Path)
+    upload.add_argument("--repo-id", default=DEFAULT_REPO_ID)
+    upload.add_argument("--name", help="Optional model name (inferred from checkpoint metadata).")
+    upload.add_argument("--license", help="Hub license identifier (saved license or cc-by-4.0 by default).")
+    upload.add_argument("--dry-run", action="store_true", help="Validate and preview locally without login or upload.")
+    upload.add_argument("--json", action="store_true", help="Print machine-readable JSON instead of the submission summary.")
+    upload.add_argument("--no-input", action="store_true", help="Never prompt for login; use a saved login or HF_TOKEN.")
+    upload.set_defaults(func=_command_upload)
+
+    download = subparsers.add_parser("download", help="Download a released or community adapter checkpoint.")
+    download.add_argument("--encoder")
+    download.add_argument("--dataset")
+    download.add_argument("--filename", help="Exact repository filename for a community checkpoint.")
     download.add_argument("--repo-id", default=DEFAULT_REPO_ID)
     download.add_argument("--revision")
     download.add_argument("--hub-cache-dir", type=Path)
@@ -281,6 +362,9 @@ def main(argv: list[str] | None = None) -> int:
     args = parser.parse_args(argv)
     try:
         return int(args.func(args))
-    except (FileNotFoundError, ImportError, RuntimeError, ValueError) as exc:
+    except HfHubHTTPError:
+        print("imrnns: error: Hugging Face request failed. Check the repository, filename, revision, and login.", file=sys.stderr)
+        return 2
+    except (OSError, ImportError, RuntimeError, ValueError) as exc:
         print(f"imrnns: error: {exc}", file=sys.stderr)
         return 2
