@@ -64,6 +64,8 @@ imrnns upload ./checkpoints/imrnns-minilm-scifact.pt --name my-domain-adapter
 `--dry-run` checks the checkpoint and prints the planned files and metadata
 without authentication or network access. Its contributor placeholder and hash
 are replaced when the authenticated submission is prepared.
+Use `--json` for machine-readable output; the default displays a readable
+submission link and a Python example you can copy directly.
 
 The saved model license is preserved; when none is recorded, the default is
 **CC BY 4.0**, matching this project. Uploading publishes your contribution under

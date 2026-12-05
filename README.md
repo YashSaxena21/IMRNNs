@@ -420,7 +420,7 @@ trained checkpoint stays saved: retry `imrnns upload <checkpoint>` without
 retraining. Retries reuse an existing open submission or identify an accepted one.
 
 Preview locally with `imrnns upload <checkpoint> --dry-run`. Use `--name` for a
-custom name. The saved model license is preserved; otherwise the default is
+custom name and `--json` for machine-readable output. The saved model license is preserved; otherwise the default is
 CC BY 4.0. Use `--license <hub-license-id>` when other terms apply. See the
 [contribution guide](https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md)
 for licensing, authentication, automated jobs, Python uploads, and review details.

@@ -2,6 +2,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import shlex
 import sys
 from pathlib import Path
 
@@ -177,14 +178,36 @@ def _print_result(payload: dict) -> int:
 
 
 def _command_upload(args: argparse.Namespace) -> int:
-    return _print_result(upload_checkpoint(
+    result = upload_checkpoint(
         args.checkpoint,
         repo_id=args.repo_id,
         name=args.name,
         license=args.license,
         interactive=sys.stdin.isatty() and not args.no_input,
         dry_run=args.dry_run,
-    ))
+    )
+    return _print_result(result) if args.json else _print_upload(result)
+
+
+def _print_upload(result: dict, *, file=None) -> int:
+    stream = file or sys.stdout
+    if result["status"] == "dry_run":
+        print("Upload preview: no files uploaded and no login required.", file=stream)
+        print(f"Repository: {result['repo_id']}\nLicense: {result['license']}", file=stream)
+        print("Planned files:", file=stream)
+        for filename in result["files"]:
+            print(f"  {filename}", file=stream)
+        print("Shared metadata:", file=stream)
+        print(json.dumps(result["metadata"], indent=2), file=stream)
+    else:
+        if result["status"] == "already_available":
+            print("This model is already available in the repository.", file=stream)
+        else:
+            print(f"Submission awaiting maintainer review: {result['pr_url']}", file=stream)
+        print(f"License: {result['license']}", file=stream)
+        print("\nLoad this exact checkpoint:\n", file=stream)
+        print(result["load_example"], file=stream)
+    return 0
 
 
 def _finish_training(args: argparse.Namespace, result: dict) -> int:
@@ -197,11 +220,19 @@ def _finish_training(args: argparse.Namespace, result: dict) -> int:
                 license=args.upload_license,
                 interactive=sys.stdin.isatty() and not args.no_input,
             )
+            _print_upload(result["upload"], file=sys.stderr)
         except (OSError, RuntimeError, ValueError) as exc:
             _print_result(result)
+            retry = ["imrnns", "upload", str(result["checkpoint"])]
+            if args.upload_repo_id != DEFAULT_REPO_ID:
+                retry.extend(["--repo-id", args.upload_repo_id])
+            if args.upload_name:
+                retry.extend(["--name", args.upload_name])
+            if args.upload_license:
+                retry.extend(["--license", args.upload_license])
             raise RuntimeError(
                 f"Training completed and checkpoint was saved at {result['checkpoint']}. "
-                f"Upload failed: {exc} Retry with `imrnns upload \"{result['checkpoint']}\"`; no retraining is needed."
+                f"Upload failed: {exc} Retry with `{shlex.join(retry)}`; no retraining is needed."
             ) from None
     return _print_result(result)
 
@@ -283,6 +314,7 @@ def build_parser() -> argparse.ArgumentParser:
     upload.add_argument("--name", help="Optional model name (inferred from checkpoint metadata).")
     upload.add_argument("--license", help="Hub license identifier (saved license or cc-by-4.0 by default).")
     upload.add_argument("--dry-run", action="store_true", help="Validate and preview locally without login or upload.")
+    upload.add_argument("--json", action="store_true", help="Print machine-readable JSON instead of the submission summary.")
     upload.add_argument("--no-input", action="store_true", help="Never prompt for login; use a saved login or HF_TOKEN.")
     upload.set_defaults(func=_command_upload)
 

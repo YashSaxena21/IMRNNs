@@ -40,7 +40,7 @@ def test_upload_command_forwards_options_without_interactive_login(monkeypatch, 
         return {"status": "dry_run"}
 
     monkeypatch.setattr("imrnns.cli.upload_checkpoint", upload)
-    assert main(["upload", "model.pt", "--dry-run", "--no-input", "--license", "apache-2.0"]) == 0
+    assert main(["upload", "model.pt", "--dry-run", "--no-input", "--license", "apache-2.0", "--json"]) == 0
     assert calls[0][0] == "model.pt"
     assert calls[0][1]["dry_run"] is True
     assert calls[0][1]["interactive"] is False
@@ -77,7 +77,11 @@ def test_training_upload_is_opt_in_and_returns_submission(monkeypatch, capsys):
 
     def upload(*args, **kwargs):
         calls.append(kwargs)
-        return {"pr_url": "https://huggingface.co/example/models/discussions/1"}
+        return {
+            "status": "pending_review", "license": "cc-by-4.0",
+            "pr_url": "https://huggingface.co/example/models/discussions/1",
+            "load_example": "from imrnns import IMRNNAdapter\n\nadapter = ...",
+        }
 
     monkeypatch.setattr("imrnns.cli.upload_checkpoint", upload)
     assert main(["train", "--dataset", "scifact", "--encoder", "minilm"]) == 0
@@ -86,3 +90,16 @@ def test_training_upload_is_opt_in_and_returns_submission(monkeypatch, capsys):
     assert main(["train", "--dataset", "scifact", "--encoder", "minilm", "--upload", "--no-input"]) == 0
     assert json.loads(capsys.readouterr().out)["upload"]["pr_url"]
     assert len(calls) == 1
+
+
+def test_upload_default_output_has_a_copyable_loading_example(monkeypatch, capsys):
+    example = 'from imrnns import IMRNNAdapter\n\nadapter = IMRNNAdapter.from_pretrained(filename="model.pt")'
+    monkeypatch.setattr("imrnns.cli.upload_checkpoint", lambda *args, **kwargs: {
+        "status": "pending_review", "license": "cc-by-4.0",
+        "pr_url": "https://huggingface.co/example/models/discussions/1", "load_example": example,
+    })
+    assert main(["upload", "model.pt", "--no-input"]) == 0
+    output = capsys.readouterr().out
+    assert "Submission awaiting maintainer review:" in output
+    assert example in output
+    assert "\\n" not in output
