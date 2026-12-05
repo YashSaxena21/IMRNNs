@@ -571,7 +571,7 @@ Run `imrnns <command> --help` for every available option.
 | `IMRNNAdapter.rank_embeddings()` | Rank existing document vectors |
 | `IMRNNAdapter.explain()` | Inspect score changes, modulation vectors, and vocabulary concepts |
 | `RetrievalExplanation.to_html()` | Render a dependency-free HTML explanation fragment |
-| `download_checkpoint()` | Download a release checkpoint without constructing an adapter |
+| `download_checkpoint()` | Download a release or community checkpoint without constructing an adapter |
 | `upload_checkpoint()` | Submit a checkpoint and generated model card in one Hugging Face pull request |
 | `get_download_count()` | Read the public Hugging Face download count |
 | `IMRNNDataset.from_beir_directory()` | Load and validate a local BEIR split |
@@ -651,3 +651,5 @@ The code, scripts, documentation, and checkpoints are available under the
 [Creative Commons Attribution 4.0 International License](https://github.com/YashSaxena21/IMRNNs/blob/main/LICENSE).
 Attribution requirements are documented in
 [ATTRIBUTION.md](https://github.com/YashSaxena21/IMRNNs/blob/main/ATTRIBUTION.md).
+Community models use the license and contributor attribution stated in their
+individual model cards.

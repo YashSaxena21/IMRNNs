@@ -264,3 +264,5 @@ The code, scripts, documentation, and checkpoints are licensed under
 [Creative Commons Attribution 4.0 International](https://creativecommons.org/licenses/by/4.0/).
 Please preserve the attribution and citation information when redistributing
 this work.
+Community models use the license and contributor attribution stated in their
+individual model cards.
