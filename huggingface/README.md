@@ -77,6 +77,27 @@ dataset. SciFact uses the official test set; the three Qwen3 adapters use
 dataset-specific held-out splits, not official benchmark scores. See the
 checkpoint guides for the full evaluation and inference settings.
 
+## Where the adapter changes the ranking
+
+These selected examples come from the official [BEIR SciFact test set](https://huggingface.co/datasets/BeIR/scifact-qrels).
+Both methods rank the same 100 candidates retrieved from all 5,183 titles and
+abstracts. Each rank is for the document marked relevant by SciFact.
+
+| SciFact claim (paraphrased) | What the relevant paper covers | Frozen MiniLM → IMRNNs |
+| --- | --- | ---: |
+| Recombination hotspots in yeast gene promoters (294) | Maps meiotic DNA breaks in yeast (10874408) | #12 → **#2** |
+| Insulin use and severe kidney failure (644) | Studies diabetes treatments and severe kidney failure in a primary-care cohort (13619127) | #28 → **#3** |
+| Financial savings from optimized kidney paired donation (1185) | Studies how to optimize paired kidney donation, not the cost of shipping organs (16737210) | #3 → **#1** |
+
+The first two examples bring the judged evidence into the top ten. In the
+paired-donation example, the matching study overtakes a paper on the cost of
+shipping kidneys. These are illustrative wins, not the average effect or
+claims that the papers prove the paraphrased statements. Across all 300 test
+queries, nDCG@10 was **0.6451 → 0.6917**. See the
+[SciFact paper](https://aclanthology.org/2020.emnlp-main.609/) for the source data
+and the [reproduction script](https://github.com/YashSaxena21/IMRNNs/blob/main/examples/scifact_rank_changes.py)
+to rerun these cases.
+
 ## Installation
 
 ```bash
