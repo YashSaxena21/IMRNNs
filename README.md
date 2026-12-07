@@ -27,13 +27,17 @@
   · <a href="https://yashsaxena21.github.io/IMRNNs-web/">Project website</a>
 </p>
 
-IMRNNs is a Python package for **semantic search and retrieval-augmented generation (RAG)**.
-Start with candidates from an existing dense retriever. The adapter refines the
-query embedding using the candidate set and adjusts each document embedding
-for the query, then reranks the candidates by cosine similarity. The embedding
-model stays frozen; there is no extra cross-encoder stage. You can compare
-the original and adapted scores and inspect which vocabulary concepts align
-with the learned changes.
+**IMRNNs (Interpretable Modular Retrieval Neural Networks)** is a lightweight,
+**interpretable dense retrieval adapter** for semantic search and retrieval-augmented
+generation (RAG).
+
+At inference time, IMRNNs adapts both sides of dense retrieval. The Query
+Adapter conditions each candidate document embedding on the query. The
+Document Adapter uses feedback from the initial candidate set to refine
+the query embedding. Candidates are scored by cosine similarity in the
+adapted embedding space. The base encoder stays frozen, and the adaptation
+happens inside dense retrieval rather than in a separate cross-encoder
+stage. You can inspect how the representations and scores change.
 
 ## Choose a checkpoint
 

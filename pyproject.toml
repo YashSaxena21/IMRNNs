@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "imrnns"
 version = "0.3.1"
-description = "Interpretable dense retrieval and embedding adapters for semantic search, document reranking, and RAG."
+description = "Interpretable dense retrieval adapters for semantic search and RAG, using bidirectional embedding modulation."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "CC-BY-4.0"
@@ -21,7 +21,7 @@ keywords = [
   "information retrieval",
   "semantic search",
   "embedding adapters",
-  "document reranking",
+  "retriever adaptation",
   "retrieval-augmented generation",
   "RAG",
   "interpretability",
