@@ -1,57 +1,53 @@
 <p align="center">
-  <a href="https://yashsaxena21.github.io/IMRNNs-web/">
-    <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/imrnns-icon-card.png" alt="IMRNNs" height="92">
-  </a>
+  <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/imrnns-icon-card.png" alt="IMRNNs project mark" width="80" height="80">
 </p>
 
-<h1 align="center">IMRNNs</h1>
+<h1 align="center">IMRNNs: Interpretable adapters for dense retrieval</h1>
 
 <p align="center">
   <strong>Interpretable Modular Retrieval Neural Networks</strong><br>
-  Efficient, interpretable dense retrieval through dynamic embedding modulation.
+  Improve document ranking and inspect what changed, without retraining your embedding model.
 </p>
 
 <p align="center">
-  <a href="https://umbc.edu/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/umbc-logo-card.png" alt="University of Maryland, Baltimore County" height="48"></a>
-  &nbsp;&nbsp;
-  <a href="https://kai2.umbc.edu/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/kai2-logo-card.jpg" alt="KAI² Lab" height="54"></a>
-  &nbsp;&nbsp;
-  <a href="https://huggingface.co/yashsaxena21/IMRNNs"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/hugging-face-logo-card.svg" alt="Hugging Face" height="48"></a>
-  &nbsp;&nbsp;
-  <a href="https://2026.eacl.org/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/eacl-2026-logo-card.png" alt="EACL 2026" height="48"></a>
+  <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/eacl-2026-logo-card.png" alt="EACL 2026" height="42"><br>
+  <a href="https://aclanthology.org/2026.findings-eacl.333/"><strong>Published in Findings of EACL 2026</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://pypi.org/project/imrnns/"><img src="https://img.shields.io/pypi/v/imrnns.svg?logo=pypi&amp;logoColor=white" alt="PyPI version"></a>
-  <a href="https://pypi.org/project/imrnns/"><img src="https://img.shields.io/pypi/pyversions/imrnns.svg?logo=python&amp;logoColor=white" alt="Supported Python versions"></a>
-  <a href="https://github.com/YashSaxena21/IMRNNs/actions/workflows/test.yml"><img src="https://github.com/YashSaxena21/IMRNNs/actions/workflows/test.yml/badge.svg" alt="Build status"></a>
-  <a href="https://huggingface.co/yashsaxena21/IMRNNs"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fyashsaxena21%2FIMRNNs&amp;query=downloads&amp;label=Hugging%20Face%20downloads&amp;logo=huggingface&amp;color=FFD21E" alt="Hugging Face downloads"></a>
-  <a href="https://github.com/YashSaxena21/IMRNNs/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-CC%20BY%204.0-blue.svg" alt="CC BY 4.0 license"></a>
-  <a href="https://doi.org/10.18653/v1/2026.findings-eacl.333"><img src="https://img.shields.io/badge/EACL%202026-paper-7b1fa2.svg" alt="EACL 2026 paper"></a>
+  <a href="https://umbc.edu/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/umbc-logo-card.png" alt="University of Maryland, Baltimore County" height="40"></a>
+  &nbsp;&nbsp;
+  <a href="https://kai2.umbc.edu/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/kai2-logo-card.jpg" alt="KAI² Lab" height="40"></a>
 </p>
 
 <p align="center">
-  <a href="https://aclanthology.org/2026.findings-eacl.333/"><strong>Paper</strong></a>
-  ·
-  <a href="https://pypi.org/project/imrnns/"><strong>PyPI</strong></a>
-  ·
-  <a href="https://huggingface.co/yashsaxena21/IMRNNs"><strong>Model checkpoint</strong></a>
-  ·
-  <a href="https://yashsaxena21.github.io/IMRNNs-web/"><strong>Project website</strong></a>
-  ·
-  <a href="https://yashsaxena21.github.io/Portfolio/"><strong>Author portfolio</strong></a>
+  <a href="https://pypi.org/project/imrnns/"><img src="https://img.shields.io/pypi/v/imrnns" alt="PyPI release"></a>
+  <a href="https://github.com/YashSaxena21/IMRNNs/actions/workflows/test.yml"><img src="https://github.com/YashSaxena21/IMRNNs/actions/workflows/test.yml/badge.svg?branch=main" alt="GitHub package tests"></a>
+  <a href="https://huggingface.co/yashsaxena21/IMRNNs">Hugging Face checkpoints</a>
+  · <a href="https://yashsaxena21.github.io/IMRNNs-web/">Project website</a>
 </p>
 
----
+IMRNNs is a Python package for **semantic search and retrieval-augmented generation (RAG)**.
+Start with candidates from an existing dense retriever. The adapter refines the
+query embedding using the candidate set and adjusts each document embedding
+for the query, then reranks the candidates by cosine similarity. The embedding
+model stays frozen; there is no extra cross-encoder stage. You can compare
+the original and adapted scores and inspect which vocabulary concepts align
+with the learned changes.
 
-Given a query and candidate documents, IMRNNs dynamically modulates both sides
-of their dense embeddings before ranking the documents by cosine similarity. A
-Query Adapter conditions each document representation on the query, while a
-Document Adapter uses feedback from the candidate set to adapt the query
-representation. The base encoder stays frozen.
+## Choose a checkpoint
 
-IMRNNs operates inside the dense-retrieval stage. It does not add a downstream
-cross-encoder stage.
+| Task | Frozen encoder | Held-out nDCG@10, base → adapted | Get started |
+| --- | --- | ---: | --- |
+| Scientific claim retrieval (SciFact) | MiniLM | 0.6451 → **0.6917** | [CPU quickstart](#five-minute-quick-start) |
+| Contract clause retrieval (CUAD) | Qwen3-Embedding-4B | 0.4049 → **0.5630** | [Legal adapter guide](https://huggingface.co/yashsaxena21/IMRNNs/blob/main/checkpoints/validated/IMRNNS-LEGAL-ADAPTERS.md) |
+| Contract evidence retrieval (ContractNLI) | Qwen3-Embedding-4B | 0.3528 → **0.4045** | [ContractNLI weights](https://huggingface.co/yashsaxena21/IMRNNs/blob/main/checkpoints/validated/imrnns-qwen3-embedding-4b-contractnli.pt) |
+| Complex logical query retrieval (ComLQ) | Qwen3-Embedding-4B | 0.7064 → **0.8111** | [Logical queries adapter guide](https://huggingface.co/yashsaxena21/IMRNNs/blob/main/checkpoints/validated/IMRNNS-LOGICAL-QUERIES-ADAPTER.md) |
+
+Each comparison uses identical frozen-encoder top-100 candidates for its
+dataset. SciFact uses the official test set; the three Qwen3 adapters use
+dataset-specific held-out splits, not official benchmark scores. See the
+checkpoint guides for the full evaluation and inference settings.
 
 ## Choose your path
 
@@ -265,13 +261,8 @@ results = custom_adapter.rank_embeddings(
 
 ## Checkpoint loading
 
-The public release currently contains one ready-to-use adapter:
-
-| Encoder | Dataset | Dimension | Download |
-| --- | --- | ---: | --- |
-| MiniLM (`all-MiniLM-L6-v2`) | SciFact | 384 | [Hugging Face files](https://huggingface.co/yashsaxena21/IMRNNs/tree/main/checkpoints) |
-
-`from_pretrained()` is the simplest loader. To download the file explicitly:
+Use the table above to select a checkpoint. The MiniLM–SciFact adapter has a
+built-in shortcut. To download it explicitly:
 
 ```bash
 imrnns download --encoder minilm --dataset scifact
@@ -299,7 +290,25 @@ adapter = IMRNNAdapter.from_checkpoint(
 )
 ```
 
-For reproducible deployments, pass a Hugging Face commit hash through
+For a Qwen3 adapter, download its exact filename from the Hugging Face model
+repository. For example, to load the Complex Logical Queries adapter with
+already-computed 2,560-dimensional embeddings:
+
+```python
+from imrnns import IMRNNAdapter
+
+adapter = IMRNNAdapter.from_pretrained(
+    repo_id="yashsaxena21/IMRNNs",
+    filename="checkpoints/validated/imrnns-qwen3-embedding-4b-comlq.pt",
+    load_encoder=False,
+)
+# Call adapter.rank_embeddings(query_vector, candidate_vectors, top_k=10).
+```
+
+Use the corresponding guide above for each checkpoint's pinned encoder,
+query instruction and inference settings. To encode text with the adapter
+instead, enable `load_encoder` and choose a device that can fit the base
+model. For reproducible downloads, pass a Hugging Face commit hash as
 `revision`. For offline execution after the files have been cached, pass
 `local_files_only=True` and, if needed, the same `cache_dir` used during the
 initial download.
@@ -638,12 +647,7 @@ If IMRNNs supports your research, please cite the EACL 2026 paper:
 IMRNNs is authored by Yash Saxena, Ankur Padia, Kalpa Gunaratna, and Manas
 Gaur. Visit
 [Yash Saxena's portfolio](https://yashsaxena21.github.io/Portfolio/) for
-additional projects and publications.
-
-This work is associated with the
-[University of Maryland, Baltimore County](https://umbc.edu/) and the
-[KAI² Lab](https://kai2.umbc.edu/), and was published in the
-[Findings of EACL 2026](https://aclanthology.org/2026.findings-eacl.333/).
+additional projects and publications. This work is associated with UMBC and the KAI² Lab.
 
 ## License
 
