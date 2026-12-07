@@ -27,35 +27,22 @@ datasets:
 license: cc-by-4.0
 ---
 
-<p align="center">
-  <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/imrnns-icon-card.png" alt="IMRNNs project mark" width="80" height="80">
-</p>
+# IMRNNs: Interpretable adapters for dense retrieval
 
-<h1 align="center">IMRNNs: Interpretable adapters for dense retrieval</h1>
-
-<p align="center">
-  <strong>Interpretable Modular Retrieval Neural Networks</strong><br>
-  Improve document ranking and inspect what changed, without retraining your embedding model.
-</p>
+[**PyPI package**](https://pypi.org/project/imrnns/) ·
+[GitHub documentation](https://github.com/YashSaxena21/IMRNNs#readme) ·
+[Project website](https://yashsaxena21.github.io/IMRNNs-web/) ·
+[Findings of EACL 2026 paper](https://aclanthology.org/2026.findings-eacl.333/)
 
 <p align="center">
-  <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/eacl-2026-logo-card.png" alt="EACL 2026" height="42"><br>
-  <a href="https://aclanthology.org/2026.findings-eacl.333/"><strong>Published in Findings of EACL 2026</strong></a>
+  <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/compact/imrnns-72x36.png" width="72" height="36" alt="IMRNNs">
+  <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/compact/umbc-72x36.png" width="72" height="36" alt="University of Maryland, Baltimore County">
+  <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/compact/kai2-72x36.png" width="72" height="36" alt="KAI² Lab">
+  <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/compact/eacl-72x36.png" width="72" height="36" alt="EACL 2026">
 </p>
 
-<p align="center">
-  <a href="https://umbc.edu/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/umbc-logo-card.png" alt="University of Maryland, Baltimore County" height="40"></a>
-  &nbsp;&nbsp;
-  <a href="https://kai2.umbc.edu/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/kai2-logo-card.jpg" alt="KAI² Lab" height="40"></a>
-</p>
-
-<p align="center">
-  <a href="https://pypi.org/project/imrnns/"><img src="https://img.shields.io/pypi/v/imrnns" alt="PyPI release"></a>
-  <a href="https://github.com/YashSaxena21/IMRNNs#readme">GitHub documentation</a>
-  · <a href="https://yashsaxena21.github.io/IMRNNs-web/">Project website</a>
-</p>
-
-IMRNNs is a Python package for **semantic search and retrieval-augmented generation (RAG)**.
+**Interpretable Modular Retrieval Neural Networks (IMRNNs)** is a Python library
+for **semantic search and retrieval-augmented generation (RAG)**.
 Start with candidates from an existing dense retriever. The adapter refines the
 query embedding using the candidate set and adjusts each document embedding
 for the query, then reranks the candidates by cosine similarity. The embedding
@@ -79,24 +66,23 @@ checkpoint guides for the full evaluation and inference settings.
 
 ## Where the adapter changes the ranking
 
-These selected examples come from the official [BEIR SciFact test set](https://huggingface.co/datasets/BeIR/scifact-qrels).
-Both methods rank the same 100 candidates retrieved from all 5,183 titles and
-abstracts. Each rank is for the document marked relevant by SciFact.
+In these selected held-out cases, IMRNNs and frozen cosine scored the same
+100 candidates. The ranks below are for the first item judged relevant.
+Question and evidence topics are paraphrased.
 
-| SciFact claim (paraphrased) | What the relevant paper covers | Frozen MiniLM → IMRNNs |
+| Adapter and example | Evidence moved up | Frozen → IMRNNs |
 | --- | --- | ---: |
-| Recombination hotspots in yeast gene promoters (294) | Maps meiotic DNA breaks in yeast (10874408) | #12 → **#2** |
-| Insulin use and severe kidney failure (644) | Studies diabetes treatments and severe kidney failure in a primary-care cohort (13619127) | #28 → **#3** |
-| Financial savings from optimized kidney paired donation (1185) | Studies how to optimize paired kidney donation, not the cost of shipping organs (16737210) | #3 → **#1** |
+| **SciFact**: Do yeast gene promoters contain recombination hotspots? | A study that maps meiotic DNA breaks across the yeast genome. | #12 → **#2** |
+| **CUAD**: Does a co-branding agreement restrict assignment? | The contract's clause governing assignment of the agreement. | #66 → **#2** |
+| **ContractNLI**: Does an NDA give the recipient any rights to the confidential information? | The model NDA clause that addresses whether those rights are granted. | #34 → **#2** |
+| **ComLQ**: What makes internetworking work, excluding the devices that join networks? | A passage that distinguishes addressing and packet protocols from the connecting devices. | #4 → **#1** |
 
-The first two examples bring the judged evidence into the top ten. In the
-paired-donation example, the matching study overtakes a paper on the cost of
-shipping kidneys. These are illustrative wins, not the average effect or
-claims that the papers prove the paraphrased statements. Across all 300 test
-queries, nDCG@10 was **0.6451 → 0.6917**. See the
-[SciFact paper](https://aclanthology.org/2020.emnlp-main.609/) for the source data
-and the [reproduction script](https://github.com/YashSaxena21/IMRNNs/blob/main/examples/scifact_rank_changes.py)
-to rerun these cases.
+[SciFact](https://huggingface.co/datasets/BeIR/scifact-qrels) uses the official
+test set with MiniLM. The Qwen3-Embedding-4B cases use the held-out splits
+described in their checkpoint guides above. These individual cases are examples,
+not average gains. The table above reports the full held-out comparisons.
+
+[Reproduce the SciFact example](https://github.com/YashSaxena21/IMRNNs/blob/main/examples/scifact_rank_changes.py).
 
 ## Installation
 
