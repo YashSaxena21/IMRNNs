@@ -75,10 +75,10 @@ Question and evidence topics are paraphrased.
 
 | Adapter and example | Evidence moved up | Frozen → IMRNNs |
 | --- | --- | ---: |
-| **SciFact**: Do yeast gene promoters contain recombination hotspots? | A study that maps meiotic DNA breaks across the yeast genome. | #12 → **#2** |
-| **CUAD**: Does a co-branding agreement restrict assignment? | The contract's clause governing assignment of the agreement. | #66 → **#2** |
-| **ContractNLI**: Does an NDA give the recipient any rights to the confidential information? | The model NDA clause that addresses whether those rights are granted. | #34 → **#2** |
-| **ComLQ**: What makes internetworking work, excluding the devices that join networks? | A passage that distinguishes addressing and packet protocols from the connecting devices. | #4 → **#1** |
+| **SciFact**: Do yeast gene promoters contain recombination hotspots? | A study that maps meiotic DNA breaks across the yeast genome. | Rank 12 → **rank 2** |
+| **CUAD**: Does a co-branding agreement restrict assignment? | The contract's clause governing assignment of the agreement. | Rank 66 → **rank 2** |
+| **ContractNLI**: Does an NDA give the recipient any rights to the confidential information? | The model NDA clause that addresses whether those rights are granted. | Rank 34 → **rank 2** |
+| **ComLQ**: What makes internetworking work, excluding the devices that join networks? | A passage that distinguishes addressing and packet protocols from the connecting devices. | Rank 4 → **rank 1** |
 
 [SciFact](https://huggingface.co/datasets/BeIR/scifact-qrels) uses the official
 test set with MiniLM. The Qwen3-Embedding-4B cases use the held-out splits

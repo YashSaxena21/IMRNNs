@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.3.2
+
+- Write rank changes in plain text so the examples display consistently across package and model pages. No changes to retrieval behavior.
+
 ## 0.3.1
 
 - Document the released SciFact, CUAD, ContractNLI, and ComLQ adapters with held-out retrieval examples.

@@ -61,9 +61,9 @@ abstracts. Each rank is for the document marked relevant by SciFact.
 
 | SciFact claim (paraphrased) | What the relevant paper covers | Frozen MiniLM → IMRNNs |
 | --- | --- | ---: |
-| Recombination hotspots in yeast gene promoters (294) | Maps meiotic DNA breaks in yeast (10874408) | #12 → **#2** |
-| Insulin use and severe kidney failure (644) | Studies diabetes treatments and severe kidney failure in a primary-care cohort (13619127) | #28 → **#3** |
-| Financial savings from optimized kidney paired donation (1185) | Studies how to optimize paired kidney donation, not the cost of shipping organs (16737210) | #3 → **#1** |
+| Recombination hotspots in yeast gene promoters (294) | Maps meiotic DNA breaks in yeast (10874408) | Rank 12 → **rank 2** |
+| Insulin use and severe kidney failure (644) | Studies diabetes treatments and severe kidney failure in a primary-care cohort (13619127) | Rank 28 → **rank 3** |
+| Financial savings from optimized kidney paired donation (1185) | Studies how to optimize paired kidney donation, not the cost of shipping organs (16737210) | Rank 3 → **rank 1** |
 
 The first two examples bring the judged evidence into the top ten. In the
 paired-donation example, the matching study overtakes a paper on the cost of
