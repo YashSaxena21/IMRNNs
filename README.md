@@ -80,6 +80,7 @@ to rerun these cases.
 | --- | --- |
 | Rank text with the released model | [Five-minute quick start](#five-minute-quick-start) |
 | Understand why a document received its score | [Explain a retrieval decision](#explain-a-retrieval-decision) |
+| Evaluate IMRNNs on my own labeled queries | [Retrieval evaluation notebook](https://github.com/YashSaxena21/IMRNNs/blob/main/examples/notebooks/evaluate_retrieval.ipynb) · [Open in Colab](https://colab.research.google.com/github/YashSaxena21/IMRNNs/blob/main/examples/notebooks/evaluate_retrieval.ipynb) |
 | Use vectors from an existing retrieval system | [Rank existing embeddings](#rank-existing-embeddings) |
 | Download or load a checkpoint explicitly | [Checkpoint loading](#checkpoint-loading) |
 | Train and evaluate an adapter | [Training and evaluation](#training-and-evaluation) |
