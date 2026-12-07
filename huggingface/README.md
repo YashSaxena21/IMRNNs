@@ -1,72 +1,102 @@
 ---
+language:
+  - en
 library_name: imrnns
 tags:
   - dense-retrieval
   - information-retrieval
+  - semantic-search
+  - embedding-adapters
+  - document-reranking
   - interpretability
+  - retrieval-augmented-generation
+  - legal-rag
+  - logical-queries
+  - comlq
+  - contractnli
   - beir
   - pytorch
 pipeline_tag: sentence-similarity
-base_model: sentence-transformers/all-MiniLM-L6-v2
+base_model:
+  - sentence-transformers/all-MiniLM-L6-v2
+  - Qwen/Qwen3-Embedding-4B
+base_model_relation: adapter
 datasets:
   - BeIR/scifact
+  - theatticusproject/cuad
 license: cc-by-4.0
 ---
 
 <p align="center">
-  <a href="https://yashsaxena21.github.io/IMRNNs-web/">
-    <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/imrnns-icon-card.png" alt="IMRNNs" height="92">
-  </a>
+  <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/imrnns-icon-card.png" alt="IMRNNs project mark" width="80" height="80">
 </p>
 
-<h1 align="center">IMRNNs</h1>
+<h1 align="center">IMRNNs: Interpretable adapters for dense retrieval</h1>
 
 <p align="center">
   <strong>Interpretable Modular Retrieval Neural Networks</strong><br>
-  Efficient, interpretable dense retrieval through dynamic embedding modulation.
+  Improve document ranking and inspect what changed, without retraining your embedding model.
 </p>
 
 <p align="center">
-  <a href="https://umbc.edu/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/umbc-logo-card.png" alt="University of Maryland, Baltimore County" height="48"></a>
-  &nbsp;&nbsp;
-  <a href="https://kai2.umbc.edu/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/kai2-logo-card.jpg" alt="KAI² Lab" height="54"></a>
-  &nbsp;&nbsp;
-  <a href="https://huggingface.co/yashsaxena21/IMRNNs"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/hugging-face-logo-card.svg" alt="Hugging Face" height="48"></a>
-  &nbsp;&nbsp;
-  <a href="https://2026.eacl.org/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/main/assets/brand/eacl-2026-logo-card.png" alt="EACL 2026" height="48"></a>
+  <img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/eacl-2026-logo-card.png" alt="EACL 2026" height="42"><br>
+  <a href="https://aclanthology.org/2026.findings-eacl.333/"><strong>Published in Findings of EACL 2026</strong></a>
 </p>
 
 <p align="center">
-  <a href="https://huggingface.co/yashsaxena21/IMRNNs"><img src="https://visitor-badge.laobi.icu/badge?page_id=yashsaxena21.IMRNNs.huggingface&amp;left_text=model%20card%20views" alt="Model card views"></a>
-  <a href="https://huggingface.co/yashsaxena21/IMRNNs"><img src="https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fhuggingface.co%2Fapi%2Fmodels%2Fyashsaxena21%2FIMRNNs&amp;query=downloads&amp;label=downloads&amp;logo=huggingface&amp;color=FFD21E" alt="Hugging Face downloads"></a>
-  <a href="https://pypi.org/project/imrnns/"><img src="https://img.shields.io/pypi/v/imrnns.svg?logo=pypi&amp;logoColor=white" alt="PyPI version"></a>
-  <a href="https://creativecommons.org/licenses/by/4.0/"><img src="https://img.shields.io/badge/license-CC%20BY%204.0-blue.svg" alt="CC BY 4.0 license"></a>
-  <a href="https://doi.org/10.18653/v1/2026.findings-eacl.333"><img src="https://img.shields.io/badge/EACL%202026-paper-7b1fa2.svg" alt="EACL 2026 paper"></a>
+  <a href="https://umbc.edu/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/umbc-logo-card.png" alt="University of Maryland, Baltimore County" height="40"></a>
+  &nbsp;&nbsp;
+  <a href="https://kai2.umbc.edu/"><img src="https://huggingface.co/yashsaxena21/IMRNNs/resolve/0e798a9289da046533a3f666a6cdeb6e59815681/assets/brand/kai2-logo-card.jpg" alt="KAI² Lab" height="40"></a>
 </p>
 
 <p align="center">
-  <a href="https://aclanthology.org/2026.findings-eacl.333/"><strong>Paper</strong></a>
-  ·
-  <a href="https://github.com/YashSaxena21/IMRNNs"><strong>Documentation</strong></a>
-  ·
-  <a href="https://pypi.org/project/imrnns/"><strong>PyPI</strong></a>
-  ·
-  <a href="https://yashsaxena21.github.io/IMRNNs-web/"><strong>Project website</strong></a>
-  ·
-  <a href="https://yashsaxena21.github.io/Portfolio/"><strong>Author portfolio</strong></a>
+  <a href="https://pypi.org/project/imrnns/"><img src="https://img.shields.io/pypi/v/imrnns" alt="PyPI release"></a>
+  <a href="https://github.com/YashSaxena21/IMRNNs#readme">GitHub documentation</a>
+  · <a href="https://yashsaxena21.github.io/IMRNNs-web/">Project website</a>
 </p>
 
----
+IMRNNs is a Python package for **semantic search and retrieval-augmented generation (RAG)**.
+Start with candidates from an existing dense retriever. The adapter refines the
+query embedding using the candidate set and adjusts each document embedding
+for the query, then reranks the candidates by cosine similarity. The embedding
+model stays frozen; there is no extra cross-encoder stage. You can compare
+the original and adapted scores and inspect which vocabulary concepts align
+with the learned changes.
 
-Given a query and candidate documents, IMRNNs dynamically modulates both sides
-of their dense embeddings before ranking the documents by cosine similarity. A
-Query Adapter conditions each document representation on the query, while a
-Document Adapter uses feedback from the candidate set to adapt the query
-representation. The MiniLM base encoder stays frozen.
+## Choose a checkpoint
 
-This repository contains the ready-to-use MiniLM–SciFact adapter. Browse the
-[checkpoint files](https://huggingface.co/yashsaxena21/IMRNNs/tree/main/checkpoints)
-or load the adapter automatically with the `imrnns` package.
+| Task | Frozen encoder | Held-out nDCG@10, base → adapted | Get started |
+| --- | --- | ---: | --- |
+| Scientific claim retrieval (SciFact) | MiniLM | 0.6451 → **0.6917** | [CPU quickstart](#rank-scifact-documents) |
+| Contract clause retrieval (CUAD) | Qwen3-Embedding-4B | 0.4049 → **0.5630** | [Legal adapter guide](https://huggingface.co/yashsaxena21/IMRNNs/blob/main/checkpoints/validated/IMRNNS-LEGAL-ADAPTERS.md) |
+| Contract evidence retrieval (ContractNLI) | Qwen3-Embedding-4B | 0.3528 → **0.4045** | [ContractNLI weights](https://huggingface.co/yashsaxena21/IMRNNs/blob/main/checkpoints/validated/imrnns-qwen3-embedding-4b-contractnli.pt) |
+| Complex logical query retrieval (ComLQ) | Qwen3-Embedding-4B | 0.7064 → **0.8111** | [Logical queries adapter guide](https://huggingface.co/yashsaxena21/IMRNNs/blob/main/checkpoints/validated/IMRNNS-LOGICAL-QUERIES-ADAPTER.md) |
+
+Each comparison uses identical frozen-encoder top-100 candidates for its
+dataset. SciFact uses the official test set; the three Qwen3 adapters use
+dataset-specific held-out splits, not official benchmark scores. See the
+checkpoint guides for the full evaluation and inference settings.
+
+## Where the adapter changes the ranking
+
+These selected examples come from the official [BEIR SciFact test set](https://huggingface.co/datasets/BeIR/scifact-qrels).
+Both methods rank the same 100 candidates retrieved from all 5,183 titles and
+abstracts. Each rank is for the document marked relevant by SciFact.
+
+| SciFact claim (paraphrased) | What the relevant paper covers | Frozen MiniLM → IMRNNs |
+| --- | --- | ---: |
+| Recombination hotspots in yeast gene promoters (294) | Maps meiotic DNA breaks in yeast (10874408) | #12 → **#2** |
+| Insulin use and severe kidney failure (644) | Studies diabetes treatments and severe kidney failure in a primary-care cohort (13619127) | #28 → **#3** |
+| Financial savings from optimized kidney paired donation (1185) | Studies how to optimize paired kidney donation, not the cost of shipping organs (16737210) | #3 → **#1** |
+
+The first two examples bring the judged evidence into the top ten. In the
+paired-donation example, the matching study overtakes a paper on the cost of
+shipping kidneys. These are illustrative wins, not the average effect or
+claims that the papers prove the paraphrased statements. Across all 300 test
+queries, nDCG@10 was **0.6451 → 0.6917**. See the
+[SciFact paper](https://aclanthology.org/2020.emnlp-main.609/) for the source data
+and the [reproduction script](https://github.com/YashSaxena21/IMRNNs/blob/main/examples/scifact_rank_changes.py)
+to rerun these cases.
 
 ## Installation
 
@@ -218,31 +248,37 @@ preserved; otherwise CC BY 4.0 is the default. Specify `--license` when other te
 apply. For login, licensing, Python uploads, and contribution details, see the
 [contribution guide](https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md).
 
-## Model details
+## Load a Qwen3 adapter
 
-| Field | Value |
-| --- | --- |
-| Base encoder | `sentence-transformers/all-MiniLM-L6-v2` |
-| Base revision | `c9745ed1d9f207416be6d2e6f8de32d1f16199bf` |
-| Dataset | SciFact |
-| Embedding dimension | 384 |
-| Framework | PyTorch |
-| Python package | [`imrnns`](https://pypi.org/project/imrnns/) |
-| License | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) |
+Use the checkpoint filename for the domain you want. This example downloads
+only the ComLQ adapter and works with precomputed embeddings:
 
-For checkpoint downloading, offline loading, vector-store integration,
-training, custom datasets, custom encoders, CLI commands, and the complete
-Python API, see the
-[project documentation](https://github.com/YashSaxena21/IMRNNs#readme).
+```python
+from imrnns import IMRNNAdapter
 
-## Intended use and limitations
+adapter = IMRNNAdapter.from_pretrained(
+    repo_id="yashsaxena21/IMRNNs",
+    filename="checkpoints/validated/imrnns-qwen3-embedding-4b-comlq.pt",
+    load_encoder=False,
+)
+# Call adapter.rank_embeddings(query_vector, candidate_vectors, top_k=10).
+```
 
-The adapter is intended for research and development involving dense retrieval,
-embedding analysis, and retrieval-decision interpretability. It is specialized
-for the documented base encoder and domain. Behavior can change with corpus
-composition, candidate-set size, query style, input truncation, or encoder
-version. Review retrieved evidence before using it in high-impact or
-safety-critical systems.
+## Model details and limitations
+
+IMRNNs adapters are not standalone embedding models. Use the pinned encoder
+for the checkpoint you choose. MiniLM uses 384-dimensional vectors; the
+Qwen3 adapters use 2,560-dimensional vectors. The lightweight SciFact
+quickstart runs on CPU. For Qwen3 text inference, choose hardware that can fit
+the separate 4B encoder, or pass existing embeddings with `load_encoder=False`.
+
+The adapters rank the candidates you supply. They cannot recover documents the
+first retrieval stage did not return, and their benchmark gains do not
+establish transfer to a different domain or a production corpus. The legal
+adapters retrieve clauses; they do not give legal advice.
+
+To train your own adapter or run the evaluation CLI, see the
+[GitHub training guide](https://github.com/YashSaxena21/IMRNNs#training-and-evaluation).
 
 ## Citation
 

@@ -4,8 +4,8 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "imrnns"
-version = "0.3.0"
-description = "Interpretable dense-retrieval adapters via embedding modulation"
+version = "0.3.1"
+description = "Interpretable dense retrieval and embedding adapters for semantic search, document reranking, and RAG."
 readme = "README.md"
 requires-python = ">=3.10"
 license = "CC-BY-4.0"
@@ -16,10 +16,23 @@ authors = [
   {name = "Kalpa Gunaratna"},
   {name = "Manas Gaur"},
 ]
-keywords = ["dense retrieval", "information retrieval", "interpretability", "RAG"]
+keywords = [
+  "dense retrieval",
+  "information retrieval",
+  "semantic search",
+  "embedding adapters",
+  "document reranking",
+  "retrieval-augmented generation",
+  "RAG",
+  "interpretability",
+  "BEIR",
+  "legal retrieval",
+  "complex logical queries",
+]
 classifiers = [
   "Development Status :: 4 - Beta",
   "Intended Audience :: Science/Research",
+  "Intended Audience :: Developers",
   "Programming Language :: Python :: 3",
   "Programming Language :: Python :: 3.10",
   "Programming Language :: Python :: 3.11",
@@ -54,6 +67,8 @@ dev = [
 Homepage = "https://yashsaxena21.github.io/IMRNNs-web/"
 Documentation = "https://github.com/YashSaxena21/IMRNNs#readme"
 Repository = "https://github.com/YashSaxena21/IMRNNs"
+Issues = "https://github.com/YashSaxena21/IMRNNs/issues"
+Changelog = "https://github.com/YashSaxena21/IMRNNs/blob/main/CHANGELOG.md"
 Paper = "https://aclanthology.org/2026.findings-eacl.333/"
 "Model checkpoints" = "https://huggingface.co/yashsaxena21/IMRNNs"
 Contributing = "https://github.com/YashSaxena21/IMRNNs/blob/main/CONTRIBUTING.md"

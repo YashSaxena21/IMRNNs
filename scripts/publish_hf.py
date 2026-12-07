@@ -3,7 +3,7 @@ from __future__ import annotations
 import argparse
 from pathlib import Path
 
-from huggingface_hub import CommitOperationAdd, CommitOperationDelete, HfApi
+from huggingface_hub import CommitOperationAdd, HfApi
 
 
 def parse_args() -> argparse.Namespace:
@@ -51,25 +51,13 @@ def main() -> int:
             if local_path.is_file() and "__pycache__" not in local_path.parts and local_path.suffix != ".pyc"
         )
 
-    desired_checkpoints = {
-        remote_path for _, remote_path in uploads if remote_path.startswith("checkpoints/")
-    }
+    # This bundle is not the complete checkpoint catalog. Preserve domain
+    # adapters and their notes when they were released directly on the Hub.
     parent_commit = api.model_info(repo_id=args.repo_id).sha
-    remote_files = set(api.list_repo_files(repo_id=args.repo_id, repo_type="model", revision=parent_commit))
-    obsolete_checkpoints = sorted(
-        remote_path
-        for remote_path in remote_files
-        if remote_path.startswith("checkpoints/validated/") and remote_path not in desired_checkpoints
-    )
-
     operations = [
-        CommitOperationDelete(path_in_repo=remote_path)
-        for remote_path in obsolete_checkpoints
-    ]
-    operations.extend(
         CommitOperationAdd(path_in_repo=remote_path, path_or_fileobj=local_path)
         for local_path, remote_path in uploads
-    )
+    ]
 
     api.create_commit(
         repo_id=args.repo_id,
@@ -78,14 +66,12 @@ def main() -> int:
         commit_message="Publish the current IMRNNs release",
         commit_description=(
             "Synchronize the model card, package sources, release metadata, and "
-            "checkpoint set with the current public release."
+            "bundled checkpoints; leave independently published adapters intact."
         ),
         parent_commit=parent_commit,
     )
 
     print(f"Published Hugging Face model repo: https://huggingface.co/{args.repo_id}")
-    if obsolete_checkpoints:
-        print(f"Removed {len(obsolete_checkpoints)} superseded checkpoint file(s).")
     return 0
 
 

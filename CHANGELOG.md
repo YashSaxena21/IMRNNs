@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.3.1
+
+- Document the released SciFact, CUAD, ContractNLI, and ComLQ adapters with held-out retrieval examples.
+- Refresh project branding, model-card metadata, links, and package search keywords.
+- Preserve independently published adapter files when synchronizing Hugging Face.
+- No changes to ranking, inference, or training behavior.
+
 ## 0.3.0 — 2026-12-04
 
 - Added `imrnns upload` and the Python `upload_checkpoint()` API to submit a
