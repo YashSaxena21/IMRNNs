@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.0
+
+- Use IMRNNs as a PyTerrier transformer over an existing dense candidate set.
+- Added a ComLQ integration example and a SciFact CPU quickstart.
+
 ## 0.3.2
 
 - Write rank changes in plain text so the examples display consistently across package and model pages. No changes to retrieval behavior.

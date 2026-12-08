@@ -1,6 +1,6 @@
 """IMRNNs package."""
 
-__version__ = "0.3.2"
+__version__ = "0.4.0"
 
 from .adapter import IMRNNAdapter, RetrievalResult
 from .api import cache_embeddings, evaluate, run, train

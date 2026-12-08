@@ -25,6 +25,17 @@ jobs:
       - run: ruff check src tests scripts examples
       - run: pytest --cov=imrnns --cov-report=term-missing
 
+  pyterrier:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: python -m pip install -e ".[dev]" "pyterrier>=1.0,<2"
+      - run: pytest tests/test_pyterrier.py
+
   package:
     runs-on: ubuntu-latest
     steps:
