@@ -97,6 +97,10 @@ For text and embedding ranking with the released checkpoint:
 python -m pip install imrnns
 ```
 
+On the [Hugging Face model page](https://huggingface.co/yashsaxena21/IMRNNs), choose
+**Use this model → Libraries → IMRNNs** for a copyable CPU quickstart that loads
+the SciFact checkpoint.
+
 For training and BEIR evaluation:
 
 ```bash
